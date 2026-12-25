@@ -132,7 +132,7 @@ class MainActivity : AppCompatActivity() {
     private fun callGemini(apiKey: String, sysPrompt: String, userPrompt: String, onDone: (String) -> Unit) {
         thread {
             try {
-                val url = URL("[https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey](https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey)")
+                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey")
                 val conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     setRequestProperty("Content-Type", "application/json")
