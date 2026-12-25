@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:padding="12dp">
+
+    <!-- Thanh Tab -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
+        <Button android:id="@+id/tabAi" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="AI Chat" android:layout_marginEnd="4dp"/>
+        <Button android:id="@+id/tabPreview" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Preview" android:layout_marginEnd="4dp"/>
+        <Button android:id="@+id/tabBuild" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Build APK"/>
+    </LinearLayout>
+
+    <!-- Tab 1: AI Chat & Code -->
+    <LinearLayout android:id="@+id/panelAi" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <EditText
+            android:id="@+id/etPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nhập yêu cầu (VD: Tạo app máy tính HTML/JS đẹp)..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:background="#1E1E1E"
+            android:padding="10dp"
+            android:minLines="2"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+            <Button android:id="@+id/btnGenerate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Tạo Code" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btnSelfCheck" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Tự Kiểm Tra &amp; Sửa"/>
+        </LinearLayout>
+        <EditText
+            android:id="@+id/etCode"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="top"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:textColor="#A8FF60"
+            android:background="#1A1A1A"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:hint="Code sẽ xuất hiện tại đây..."
+            android:textColorHint="#555555"/>
+    </LinearLayout>
+
+    <!-- Tab 2: Live Preview -->
+    <WebView
+        android:id="@+id/webPreview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- Tab 3: Settings & GitHub Cloud Build -->
+    <LinearLayout android:id="@+id/panelBuild" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+        <EditText android:id="@+id/etGeminiKey" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Gemini API Key (AIza...)" android:textColor="#FFF" android:background="#1E1E1E" android:padding="10dp" android:layout_marginBottom="8dp" android:inputType="textPassword"/>
+        <EditText android:id="@+id/etGithubToken" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="GitHub Token (ghp_...)" android:textColor="#FFF" android:background="#1E1E1E" android:padding="10dp" android:layout_marginBottom="8dp" android:inputType="textPassword"/>
+        <EditText android:id="@+id/etRepo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="zongxeo-95/MyAndroidIDE" android:hint="owner/repo" android:textColor="#FFF" android:background="#1E1E1E" android:padding="10dp" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btnSaveKeys" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lưu Cấu Hình"/>
+        <Button android:id="@+id/btnTriggerBuild" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kích Hoạt Build APK trên GitHub" android:layout_marginTop="8dp"/>
+        <Button android:id="@+id/btnDownloadApk" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mở Trang Tải APK (Artifacts)" android:layout_marginTop="8dp"/>
+        <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFD700" android:layout_marginTop="12dp" android:text="Trạng thái: Sẵn sàng"/>
+    </LinearLayout>
+</LinearLayout>
